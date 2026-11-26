@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixelkeeper"
+version = "0.2.0"
+description = "Restore original raster images in exported PDFs without reflowing the document"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["pypdf>=6.0,<7", "Pillow>=11.0,<14", "defusedxml>=0.7.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "reportlab>=4", "pypdfium2>=4"]
+mcp = ["mcp>=1.12,<2"]
+mac = ["docx2pdf>=0.1.8,<0.2; sys_platform == 'darwin'"]
+
+[project.scripts]
+pixelkeeper = "pixelkeeper.cli:main"
+pixelkeeper-mcp = "pixelkeeper.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pixelkeeper = ["*.ps1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

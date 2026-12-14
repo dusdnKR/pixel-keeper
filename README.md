@@ -26,11 +26,28 @@ PDF exporters can downsample figures even when a document contains high-resoluti
 - Uncertain matches stay unchanged and appear in a JSON report.
 - CLI, Python API, MCP tools, and an agent skill.
 
-| Task | Requirements |
-|---|---|
-| DOCX to PDF | Windows/macOS + Word; macOS also needs `.[mac]` |
-| Office/ODF to PDF | Installed LibreOffice with `--engine libreoffice` |
-| Restore an exported PDF | Original DOCX/PPTX/XLSX/HWPX/ODF or raster images; no Office installation |
+<table width="100%">
+<thead>
+<tr>
+<th>Task</th>
+<th width="10000">Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOCX&nbsp;to&nbsp;PDF</td>
+<td>Windows/macOS + Word; macOS also needs <code>.[mac]</code></td>
+</tr>
+<tr>
+<td>Office/ODF&nbsp;to&nbsp;PDF</td>
+<td>Installed LibreOffice with <code>--engine libreoffice</code></td>
+</tr>
+<tr>
+<td>Restore&nbsp;an&nbsp;exported&nbsp;PDF</td>
+<td>Original DOCX/PPTX/XLSX/HWPX/ODF or raster images; no Office installation</td>
+</tr>
+</tbody>
+</table>
 
 **Initial release:** Windows Word conversion has been exercised on a real document. macOS Word and LibreOffice adapters have automated routing tests, but no native end-to-end verification yet. HWP must be saved as HWPX and exported to PDF in Hancom first. HWPX/ODF crop metadata is not supported. See [platform support](docs/platforms.md).
 
